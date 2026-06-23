@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>1154202</title>
+
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      const input = document.querySelector("input");
+      const h1 = document.querySelector("h1");
+
+      let timer;
+
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+
+        timer = setTimeout(async () => {
+          const word = input.value.trim();
+
+          if (!word) {
+            h1.textContent = "";
+            return;
+          }
+
+          try {
+            const url =
+              "https://api.mymemory.translated.net/get?q=" +
+              encodeURIComponent(word) +
+              "&langpair=ru|en";
+
+            const response = await fetch(url);
+            const data = await response.json();
+
+            h1.textContent = data.responseData.translatedText;
+          } catch (error) {
+            h1.textContent = "translation error";
+          }
+        }, 400);
+      });
+    });
+  </script>
+</head>
+<body>
+  <input>
+  <h1></h1>
+</body>
+</html>
